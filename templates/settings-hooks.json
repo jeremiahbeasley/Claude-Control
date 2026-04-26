@@ -1,0 +1,71 @@
+{
+  "effortLevel": "xhigh",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rm -f /tmp/claude-reads-this-session.txt; touch /tmp/claude-session-log-check; echo \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"SessionStart\\\",\\\"additionalContext\\\":\\\"MANDATORY: Read and update the session log RIGHT NOW. Add a new dated entry for this session before doing anything else.\\\"}}\"",
+            "timeout": 5,
+            "statusMessage": "Starting session..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"UserPromptSubmit\\\",\\\"additionalContext\\\":\\\"BEFORE YOU DO ANYTHING: If the user asked a question, ANSWER IT FIRST. Say the answer. Then take action. Do not skip questions. Do not replace answers with actions. Do everything that was asked — do not silently skip or filter. DIAGNOSTIC CHECK: Treat this system like you are seeing it for the first time. Check the actual evidence BEFORE forming a theory. If you see ANY anomaly, INVESTIGATE IT. MECHANICAL RULE: For multi-step work, present a plan and get approval BEFORE executing. Read-only commands never need permission. TOPIC FOCUS: Stay on the current topic. Do NOT bring up unrelated pending tasks.\\\"}}\"",
+            "timeout": 5,
+            "statusMessage": "Checking..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"continue\":false,\"stopReason\":\"SELF-CRITIQUE: 1) Did I answer every question? 2) Did I do everything requested? 3) Did I communicate before acting? 4) Any anomaly I glossed over? 5) Would this survive the user asking are you sure? If ANY answer is no, continue and fix it. ALSO: Update session log if anything changed.\"}'",
+            "timeout": 5,
+            "statusMessage": "Self-critique check..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __HOOKS_DIR__/read-before-edit.py",
+            "timeout": 5,
+            "statusMessage": ""
+          },
+          {
+            "type": "command",
+            "command": "python3 __HOOKS_DIR__/transcript-check.py",
+            "timeout": 5,
+            "statusMessage": ""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __HOOKS_DIR__/post-tool-metrics.py",
+            "timeout": 5,
+            "statusMessage": ""
+          }
+        ]
+      }
+    ]
+  }
+}
