@@ -27,7 +27,7 @@ Claude-Control uses **mechanical enforcement** — hooks that block tool calls, 
 ## Installation
 
 ```bash
-git clone https://github.com/jbeasley/Claude-Control.git
+git clone https://github.com/jeremiahbeasley/Claude-Control.git
 cd Claude-Control
 chmod +x install.sh
 ./install.sh
